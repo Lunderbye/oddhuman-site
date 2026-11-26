@@ -60,14 +60,16 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
   </header>
 
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated 6 November 2026</p>
+  <p class="updated">Last updated 26 November 2026</p>
 
   <div class="short">
     <h2>The short version</h2>
     <ul>
       <li>From the first launch, what you enter is backed up to a private account with Supabase in the EU. You don't have to give a name or an email for that.</li>
       <li>Add an email, or sign in with Apple or Google, if you want to use your account on another phone. That's the only personal detail we ask for.</li>
-      <li>Your calendar, your reminders and the photos you attach to notes never leave your phone.</li>
+      <li>Your journal, meaning what you write and the photos you add, is encrypted on your phone before it is backed up, with a key only your devices have. We can't read it.</li>
+      <li>Photos lose their location, camera and time details before they are kept.</li>
+      <li>Your calendar and your reminders never leave your phone.</li>
       <li>If you subscribe to OddHuman Plus, Apple handles the payment. We never see your card details.</li>
       <li>No ads, no tracking, no analytics, and we never sell your data.</li>
       <li>You can export everything as a file from inside the app, or delete your account, at any time.</li>
@@ -85,10 +87,28 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
     <li><b>Your email address and password</b>, only if you add them. The password is stored only as a secure hash; nobody, including us, can read it.</li>
     <li><b>Apple or Google sign-in</b>, only if you use it: the ID Apple or Google gives us for you and the email address they share. With Apple's <i>Hide My Email</i> this is a private relay address that forwards to you. For Sign in with Apple we also keep a token Apple issues, used only to tell Apple to remove OddHuman from your Apple ID when you delete your account or remove Apple as a way to sign in. The token is deleted at that moment, even if Apple does not respond.</li>
     <li><b>Your name</b>, only if you add it. It is shown in the greeting on the Habits screen. If you sign in with Apple or Google and haven't added a name, the app fills in the first name they share, and you can change it.</li>
-    <li><b>What you put into the app:</b> your identity statement, goals, systems, habits and tasks, which days you did them, the numbers you record, your daily notes, weekly reviews and other writing, your parts of the day, review days and planned breaks, your app settings (such as theme, appearance and how Today is shown), and the date each of these was last changed.</li>
+    <li><b>What you put into the app:</b> your identity statement, goals, systems, habits and tasks, which days you did them, the numbers you record, your daily notes, journal entries, reviews and other writing, the photos you add to them, your parts of the day, review days and planned breaks, your app settings (such as theme, appearance and how Today is shown), and the date each of these was last changed. Your journal's words and photos are end-to-end encrypted; see the next section.</li>
     <li><b>Security records</b> kept by our hosting provider when the app signs in, such as your IP address and the time. They are used to keep accounts safe and are deleted automatically after a short time.</li>
   </ul>
   <p><b>Why:</b> to provide the app's backup and sync (GDPR Article 6(1)(b), performance of a contract). Security records are kept on the basis of our legitimate interest in protecting accounts (Article 6(1)(f)).</p>
+
+  <h2 id="journal">Your journal is end-to-end encrypted</h2>
+  <p>What you write in your journal is often the most personal thing in the app, so it is encrypted on your phone before it is sent, and only your own devices can open it.</p>
+  <h3>What is encrypted</h3>
+  <ul>
+    <li>Your answers to the daily questions and your free journal entries, including their titles.</li>
+    <li>The words of your weekly, monthly and yearly reviews.</li>
+    <li>Notes about a habit's day.</li>
+    <li>The photos you add to them, in every size the app keeps.</li>
+  </ul>
+  <h3>How</h3>
+  <p>The first time the app backs up your journal, your phone makes a random key (AES-256). It is kept in your iCloud Keychain, which Apple encrypts and syncs to your own devices, so a new iPhone signed in to the same Apple ID can read your journal without asking. The app also makes a <b>recovery key</b>: 28 characters you can see in Settings → Account → Recovery key. We store the key only in a form locked by the recovery key, which we never have, so the stored copy is useless to us. Each entry and each photo is encrypted on the phone with the operating system's own encryption before it leaves, and opened again only on a phone that holds the key.</p>
+  <h3>What we can and cannot see</h3>
+  <p>We cannot read your journal's words or see its photos, and nor can anyone who gets into our servers. We can see that encrypted entries and photos exist, their dates, their size, which habits or goals an entry mentions, and which photos belong to which entry. Everything else you enter, such as the names of your goals, habits and tasks, task notes, your identity statement and your plans for the week, is stored as before: private to your account and readable only by it, but not end-to-end encrypted.</p>
+  <h3>If you lose the key</h3>
+  <p>If you lose every device that has the key and also lose your recovery key, the encrypted entries and photos cannot be recovered by anyone, including us. Your habits, tasks, goals and everything else not listed above are not affected. Keep the recovery key somewhere safe, such as a password manager.</p>
+  <h3>Photos</h3>
+  <p>The app opens your photo library only through iOS's own picker, which gives it just the photos you choose. It uses the camera only when you tap Take Photo, and does not save what you take to your library. Before a photo is kept, the app draws it again, which removes its location, camera model and time. Each photo is kept in three sizes (a small one for lists, one for the phone's screen and the original resolution) and all three are encrypted before they are backed up.</p>
 
   <h3>Emails we send</h3>
   <p>We email you only when you ask for it: a code to confirm the address you add and a code to reset your password. We send no newsletters or marketing.</p>
@@ -109,7 +129,6 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
   <ul>
     <li><b>Your calendar.</b> If you allow it, OddHuman reads your calendar on the phone to show your day next to your habits. Events are never stored by the app and never sent to us.</li>
     <li><b>Your reminders.</b> If you connect Apple Reminders, tasks are read from and written to Reminders on your phone. They are not sent to us.</li>
-    <li><b>Photos</b> you attach to notes are stored on your phone only.</li>
     <li><b>Motion data</b> used for the tilting background is read on the phone and never recorded.</li>
     <li><b>Background pictures</b> you choose for the app's look are stored on your phone only.</li>
   </ul>
@@ -129,28 +148,29 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
   <p>We use a small number of service providers. Each only processes data on our instructions, under a data processing agreement.</p>
   <div class="tablewrap"><table>
     <tr><th>Provider</th><th>What for</th><th>Where</th></tr>
-    <tr><td>Supabase</td><td>Accounts, sign-in and the database for backup and sync</td><td>EU (Paris, France)</td></tr>
+    <tr><td>Supabase</td><td>Accounts, sign-in, the database for backup and sync, and storage for your encrypted photos</td><td>EU (Paris, France)</td></tr>
     <tr><td>Resend</td><td>Sending the confirmation and password reset emails</td><td>EU (Ireland)</td></tr>
     <tr><td>RevenueCat</td><td>Checking OddHuman Plus purchases, if you subscribe</td><td>United States</td></tr>
     <tr><td>Expo (650 Industries)</td><td>Delivering app updates</td><td>United States</td></tr>
-    <tr><td>Apple</td><td>Distributing the app (App Store and TestFlight), selling OddHuman Plus, and Sign in with Apple if you choose it</td><td>Under Apple's own privacy policy</td></tr>
+    <tr><td>Apple</td><td>Distributing the app (App Store and TestFlight), selling OddHuman Plus, Sign in with Apple if you choose it, and iCloud Keychain, which keeps your journal's key on your own devices</td><td>Under Apple's own privacy policy</td></tr>
     <tr><td>Google</td><td>Sign in with Google, if you choose it</td><td>Under Google's own privacy policy</td></tr>
   </table></div>
   <p>Where a provider or its subcontractors process data outside the EU and EEA, the transfer is protected by the EU Standard Contractual Clauses or the EU–US Data Privacy Framework.</p>
 
   <h2>How long we keep it</h2>
-  <p>Your account data is kept until you delete your account. After deletion it is removed from the live database straight away, and from backups within 7 days. When you sign out, your data is removed from that phone; it remains in your account.</p>
+  <p>Your account data is kept until you delete your account. After deletion it is removed from the live database and photo storage straight away, and from backups within 7 days. A photo you remove from an entry is removed from photo storage too. When you sign out, your data is removed from that phone; it remains in your account.</p>
   <p>If you delete the app and install it again, the phone finds your account and asks whether to continue with it or start fresh. An account that has not been opened for three years is deleted, with everything in it. Before that we email the account's address three times: about three months before, 30 days before and 7 days before, each naming the date. Opening the app once keeps the account and starts the three years again. An account with no email address cannot be told and is deleted after the same three years. While an account has OddHuman Plus it is never deleted this way. You can delete your account yourself at any time in Settings → Account.</p>
   <p>If you sign in to an existing account on a phone where you had already started, what you entered there is added to that account.</p>
 
   <h2>Your rights</h2>
   <p>Under the GDPR you can ask for a copy of your data (including in a machine-readable format), have it corrected or deleted, restrict or object to its processing, and withdraw any consent you have given. Write to <span class="contact">privacy@oddhuman.io</span> and we will answer within one month.</p>
-  <p>You can export everything the app holds about you at any time: Settings → Your data creates a file with your data, a readable copy of your journal and your photos, which you can save or send anywhere.</p>
+  <p>You can export everything the app holds about you at any time: Settings → Your data creates a file with your data, a readable copy of your journal and your photos, which you can save or send anywhere. The file is made on your phone and is not encrypted, so it is readable by whoever you give it to.</p>
+  <p>Because your journal is end-to-end encrypted, a copy we send you on request contains it only in encrypted form. The export inside the app is the way to get it readable.</p>
   <p>You can delete your account at any time inside the app: Settings → Your account → Delete account. If you never added an email, the link is called Delete my data. It deletes everything at once, from our servers and from your phone. You can also write to us.</p>
   <p>If you believe we handle your data wrongly, you can complain to the Swedish Authority for Privacy Protection (<a href="https://www.imy.se/en/">Integritetsskyddsmyndigheten, IMY</a>) or the authority where you live.</p>
 
   <h2>Security</h2>
-  <p>Data is encrypted in transit. In the database, every row is tied to its account and can only be read by that account. Your sign-in session is kept in your phone's secure keychain.</p>
+  <p>Data is encrypted in transit. In the database, every row is tied to its account and can only be read by that account. Your journal's words and photos are also end-to-end encrypted, as described above, so they stay unreadable even to us. Your sign-in session and your journal's key are kept in your phone's secure keychain.</p>
 
   <h2>Children</h2>
   <p>OddHuman is not intended for children under 13, and we do not knowingly collect data from them.</p>
